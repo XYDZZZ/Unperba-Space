@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNPERBA — Smart Campus Space</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body class="auth-page" id="authBody">
+    <div class="auth-bg"></div>
+    <div class="auth-grid"></div>
+
+    <div class="auth-wrap" id="authWrap">
+      <!-- LEFT PANEL -->
+      <div class="auth-panel">
+        <div class="auth-logo">
+          <div class="auth-logo-icon">
+            <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+              <rect x="3" y="3" width="13" height="13" rx="3" fill="#fff" />
+              <rect
+                x="20"
+                y="3"
+                width="13"
+                height="13"
+                rx="3"
+                fill="#fff"
+                opacity=".65"
+              />
+              <rect
+                x="3"
+                y="20"
+                width="13"
+                height="13"
+                rx="3"
+                fill="#fff"
+                opacity=".4"
+              />
+              <rect
+                x="20"
+                y="20"
+                width="13"
+                height="13"
+                rx="3"
+                fill="#fff"
+                opacity=".85"
+              />
+            </svg>
+          </div>
+          <div>
+            <div class="auth-logo-name">UNPERBA</div>
+            <div class="auth-logo-tag">Smart Campus Space</div>
+          </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="auth-tabs" id="authTabs">
+          <button class="auth-tab active" onclick="switchTab('login')">
+            Masuk
+          </button>
+          <button class="auth-tab" onclick="switchTab('register')">
+            Daftar
+          </button>
+        </div>
+
+        <!-- ALERT -->
+        <div id="authAlert" class="alert hidden"></div>
+
+        <!-- ── LOGIN FORM ── -->
+        <div id="loginForm">
+          <div class="form-stack">
+            <div class="fg">
+              <label>NIM / NIP / Username Admin</label>
+              <input
+                type="text"
+                id="lIdentifier"
+                placeholder="Masukkan NIM, NIP, atau username..."
+                autocomplete="username"
+              />
+            </div>
+            <div class="fg">
+              <label>Password</label>
+              <div class="input-eye">
+                <input
+                  type="password"
+                  id="lPassword"
+                  placeholder="Masukkan password..."
+                  autocomplete="current-password"
+                />
+                <button
+                  type="button"
+                  class="eye-btn"
+                  onclick="toggleEye('lPassword', this)"
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="auth-options">
+              <label class="checkbox-row"
+                ><input type="checkbox" id="rememberMe" /> Ingat saya</label
+              >
+              <a href="#" class="link-sm" onclick="showForgot()"
+                >Lupa password?</a
+              >
+            </div>
+            <button class="btn-primary" onclick="doLogin()">
+              Masuk
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <p class="auth-footer">
+            Belum punya akun?
+            <a href="#" onclick="switchTab('register')">Daftar sekarang</a>
+          </p>
+        </div>
+
+        <!-- ── REGISTER FORM ── -->
+        <div id="registerForm" class="hidden">
+          <div class="form-stack">
+            <div class="fg">
+              <label>Nama Lengkap</label>
+              <input
+                type="text"
+                id="rNama"
+                placeholder="Nama lengkap sesuai KTP..."
+              />
+            </div>
+            <div class="fg">
+              <label>Role</label>
+              <select id="rRole" onchange="onRoleChange()">
+                <option value="">— Pilih Role —</option>
+                <option value="mahasiswa">Mahasiswa</option>
+                <option value="dosen">Dosen / Staf Akademik</option>
+              </select>
+              <span class="hint"
+                >Akun Validator & Admin didaftarkan oleh Admin Sistem.</span
+              >
+            </div>
+            <div class="fg" id="rNimGroup">
+              <label id="rNimLabel">NIM / NIP</label>
+              <input
+                type="text"
+                id="rNim"
+                placeholder="Masukkan NIM atau NIP..."
+              />
+            </div>
+            <div class="fg" id="rProdiGroup" style="display:none;">
+              <label>Program Studi</label>
+              <select id="rProdi">
+                <option value="">— Pilih Program Studi —</option>
+                <option value="informatika">Informatika</option>
+                <option value="agribisnis">Agribisnis</option>
+                <option value="teknik_mesin">Teknik Mesin</option>
+                <option value="akuntansi">Akuntansi</option>
+                <option value="manajemen">Manajemen</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Nomor WhatsApp</label>
+              <div class="input-prefix">
+                <span class="pfx">+62</span>
+                <input type="tel" id="rWA" placeholder="8xxxxxxxxx" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="fg">
+                <label>Password</label>
+                <div class="input-eye">
+                  <input
+                    type="password"
+                    id="rPass"
+                    placeholder="Min 6 karakter"
+                  />
+                  <button
+                    type="button"
+                    class="eye-btn"
+                    onclick="toggleEye('rPass', this)"
+                  >
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Konfirmasi Password</label>
+                <div class="input-eye">
+                  <input
+                    type="password"
+                    id="rPass2"
+                    placeholder="Ulangi password"
+                  />
+                  <button
+                    type="button"
+                    class="eye-btn"
+                    onclick="toggleEye('rPass2', this)"
+                  >
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="doRegister()">
+              Buat Akun
+            </button>
+          </div>
+          <p class="auth-footer">
+            Sudah punya akun?
+            <a href="#" onclick="switchTab('login')">Masuk di sini</a>
+          </p>
+        </div>
+
+        <!-- ── FORGOT PASSWORD ── -->
+        <div id="forgotForm" class="hidden">
+          <p
+            style="
+              font-size: 0.85rem;
+              color: var(--text2);
+              margin-bottom: 16px;
+              line-height: 1.6;
+            "
+          >
+            Masukkan NIM/NIP atau nomor WhatsApp terdaftar. Password sementara
+            akan dikirim ke WhatsApp Anda.
+          </p>
+          <div class="form-stack">
+            <div class="fg">
+              <label>NIM / NIP / Nomor WhatsApp</label>
+              <input
+                type="text"
+                id="fpIdentifier"
+                placeholder="Masukkan NIM, NIP, atau nomor WA..."
+              />
+            </div>
+            <button class="btn-primary" onclick="doForgot()">
+              Kirim Reset Password
+            </button>
+            <button
+              class="btn-primary"
+              style="
+                background: var(--surface2);
+                color: var(--text);
+                box-shadow: none;
+              "
+              onclick="switchTab('login')"
+            >
+              ← Kembali ke Login
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="auth-side">
+        <div class="side-features">
+          <div
+            style="
+              font-family: var(--font-display);
+              font-size: 1.1rem;
+              font-weight: 800;
+              margin-bottom: 6px;
+              letter-spacing: -0.02em;
+            "
+          >
+            Kelola Ruangan<br />Kampus Lebih Mudah
+          </div>
+          <p
+            style="
+              font-size: 0.82rem;
+              color: var(--text2);
+              line-height: 1.6;
+              margin-bottom: 18px;
+            "
+          >
+            Platform peminjaman ruangan terintegrasi dengan notifikasi WhatsApp,
+            denah interaktif, dan manajemen real-time.
+          </p>
+          <div class="side-feat">
+            <div
+              class="side-feat-icon"
+              style="
+                background: var(--green-dim);
+                color: var(--green);
+                border: 1px solid var(--green-border);
+              "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+            </div>
+            <div>
+              <strong>Denah Real-Time</strong>
+              <p>Status ruangan terupdate otomatis tanpa refresh</p>
+            </div>
+          </div>
+          <div class="side-feat">
+            <div
+              class="side-feat-icon"
+              style="
+                background: var(--blue-dim);
+                color: var(--blue);
+                border: 1px solid var(--blue-border);
+              "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <div>
+              <strong>Jadwal Mingguan</strong>
+              <p>Lihat ketersediaan ruangan sepekan ke depan</p>
+            </div>
+          </div>
+          <div class="side-feat">
+            <div
+              class="side-feat-icon"
+              style="
+                background: var(--yellow-dim);
+                color: var(--yellow);
+                border: 1px solid var(--yellow-border);
+              "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.99 3.41a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>Notifikasi WhatsApp</strong>
+              <p>Konfirmasi & penolakan dikirim ke HP Anda</p>
+            </div>
+          </div>
+          <div class="side-feat">
+            <div
+              class="side-feat-icon"
+              style="
+                background: rgba(168, 114, 255, 0.12);
+                color: #a872ff;
+                border: 1px solid rgba(168, 114, 255, 0.25);
+              "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+            </div>
+            <div>
+              <strong>AI Assistant</strong>
+              <p>Cari ruangan dengan bahasa alami</p>
+            </div>
+          </div>
+        </div>
+        <div class="side-credentials">
+          <h4>Akun Demo</h4>
+          <div class="cred-row">
+            <span class="cred-role">Admin</span
+            ><span class="cred-pass">ADM001 / admin123</span>
+          </div>
+          <div class="cred-row">
+            <span class="cred-role">Validator</span
+            ><span class="cred-pass">VAL001 / validator123</span>
+          </div>
+          <div class="cred-row">
+            <span class="cred-role">Dosen</span
+            ><span class="cred-pass">NIP001 / dosen123</span>
+          </div>
+          <div class="cred-row">
+            <span class="cred-role">Mahasiswa</span
+            ><span class="cred-pass">NIM001 / mhs123</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script>
+      // Apply theme on load
+      document.documentElement.setAttribute("data-theme", DB.getTheme());
+
+      function switchTab(tab) {
+        document
+          .getElementById("loginForm")
+          .classList.toggle("hidden", tab !== "login");
+        document
+          .getElementById("registerForm")
+          .classList.toggle("hidden", tab !== "register");
+        document
+          .getElementById("forgotForm")
+          .classList.toggle("hidden", tab !== "forgot");
+        document.querySelectorAll(".auth-tab").forEach((t, i) => {
+          t.classList.toggle(
+            "active",
+            (i === 0 && tab === "login") || (i === 1 && tab === "register"),
+          );
+        });
+        document.getElementById("authAlert").classList.add("hidden");
+        document
+          .getElementById("authTabs")
+          .classList.toggle("hidden", tab === "forgot");
+      }
+
+      function showForgot() {
+        switchTab("forgot");
+      }
+
+      function showAlert(msg, type = "error") {
+        const el = document.getElementById("authAlert");
+        el.className = `alert alert-${type}`;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      }
+
+      function toggleEye(inputId, btn) {
+        const inp = document.getElementById(inputId);
+        inp.type = inp.type === "password" ? "text" : "password";
+        btn.style.opacity = inp.type === "text" ? "1" : "0.5";
+      }
+
+      function onRoleChange() {
+        var role = document.getElementById("rRole").value;
+        document.getElementById("rNimLabel").textContent =
+          role === "dosen" ? "NIP (Nomor Induk Pegawai)" : "NIM (Nomor Induk Mahasiswa)";
+        document.getElementById("rNim").placeholder =
+          role === "dosen" ? "Masukkan NIP..." : "Masukkan NIM...";
+        var pg = document.getElementById("rProdiGroup");
+        if (pg) pg.style.display = role === "mahasiswa" ? "flex" : "none";
+      }
+
+      function doLogin() {
+        const id = document.getElementById("lIdentifier").value.trim();
+        const pw = document.getElementById("lPassword").value;
+        const remember = document.getElementById("rememberMe").checked;
+        if (!id || !pw) {
+          showAlert("Harap isi semua field.");
+          return;
+        }
+        const user = DB.findUser(id, pw);
+        if (!user) {
+          showAlert("NIM/NIP/Username atau password salah.");
+          return;
+        }
+        DB.setSession(user, remember);
+        window.location.href = "pages/dashboard.html";
+      }
+
+      function doRegister() {
+        const nama = document.getElementById("rNama").value.trim();
+        const role = document.getElementById("rRole").value;
+        const nim = document.getElementById("rNim").value.trim();
+        const wa = document.getElementById("rWA").value.trim();
+        const pass = document.getElementById("rPass").value;
+        const pass2 = document.getElementById("rPass2").value;
+        if (!nama || !role || !nim || !wa || !pass) {
+          showAlert("Harap isi semua field wajib.");
+          return;
+        }
+        if (pass.length < 6) {
+          showAlert("Password minimal 6 karakter.");
+          return;
+        }
+        if (pass !== pass2) {
+          showAlert("Konfirmasi password tidak cocok.");
+          return;
+        }
+        const waFull = "62" + wa.replace(/^0/, "");
+        const prodiEl = document.getElementById("rProdi");
+        const prodi = prodiEl ? prodiEl.value : "";
+        const nu = DB.addUser({
+          nama, role, nim_nip: nim, wa: waFull, password: pass, prodi: prodi
+        });
+        if (!nu) {
+          showAlert("NIM/NIP atau WhatsApp sudah terdaftar.");
+          return;
+        }
+        showAlert("Akun berhasil dibuat! Silakan masuk.", "success");
+        setTimeout(() => switchTab("login"), 1500);
+      }
+
+      function doForgot() {
+        const id = document.getElementById("fpIdentifier").value.trim();
+        if (!id) {
+          showAlert("Masukkan NIM/NIP atau nomor WhatsApp.");
+          return;
+        }
+        const users = DB.getUsers();
+        const found = users.find(
+          (u) =>
+            u.nim_nip === id ||
+            u.wa === "62" + id.replace(/^0/, "") ||
+            u.wa === id,
+        );
+        if (!found) {
+          showAlert("Akun tidak ditemukan.");
+          return;
+        }
+        // In production: send WA message. Here we show the stored password.
+        showAlert(
+          `Password Anda: ${found.password} — Notifikasi dikirim ke WA terdaftar. (Demo: password tampil langsung)`,
+          "info",
+        );
+      }
+
+      // Auto-fill remember
+      const rid = localStorage.getItem("unperba_remember");
+      if (rid) {
+        const u = DB.getUsers().find((x) => x.id === rid);
+        if (u)
+          document.getElementById("lIdentifier").value =
+            u.nim_nip || u.wa || u.nama;
+      }
+
+      // Guard: already logged in
+      const _s = DB.getSession();
+if (_s && _s.nama && _s.role) window.location.href = 'pages/dashboard.html';
+else if (_s) DB.clearSession(); // clear broken/old sessions
+
+      // Enter key support
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          if (
+            !document.getElementById("loginForm").classList.contains("hidden")
+          )
+            doLogin();
+          else if (
+            !document
+              .getElementById("registerForm")
+              .classList.contains("hidden")
+          )
+            doRegister();
+          else if (
+            !document.getElementById("forgotForm").classList.contains("hidden")
+          )
+            doForgot();
+        }
+      });
+    </script>
+  </body>
+</html>
