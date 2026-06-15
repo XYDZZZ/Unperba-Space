@@ -4,6 +4,7 @@
     "git commit": true,
     "git push": true,
     "git init": true,
-    "git remote": true
+    "git remote": true,
+    "git config": true
   }
 }

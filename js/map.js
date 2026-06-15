@@ -4,7 +4,26 @@
 var mScale=1,mOx=0,mOy=0,mDragging=false,mDragStart={x:0,y:0};
 function mApply(){document.getElementById('mapInner').style.transform='translate('+mOx+'px,'+mOy+'px) scale('+mScale+')';}
 function mzoom(d){mScale=Math.min(3.5,Math.max(0.3,mScale+d));mApply();}
-function mreset(){mScale=1;mOx=0;mOy=0;mApply();}
+function mreset(){
+  mScale=1;
+  // Center the map in viewport on reset
+  var vp=document.getElementById('mapViewport');
+  var wrap=document.getElementById('mapSvgWrap');
+  if(vp&&wrap){
+    var vpW=vp.clientWidth, vpH=vp.clientHeight;
+    var svgEl=wrap.querySelector('svg');
+    if(svgEl){
+      var svgW=parseFloat(svgEl.getAttribute('width'))||880;
+      var svgH=parseFloat(svgEl.getAttribute('height'))||500;
+      // Scale to fit with padding
+      var scaleX=(vpW-40)/svgW, scaleY=(vpH-40)/svgH;
+      mScale=Math.min(scaleX,scaleY,1.2);
+      mOx=Math.max(0,(vpW-svgW*mScale)/2);
+      mOy=Math.max(0,(vpH-svgH*mScale)/2);
+    } else {mOx=20;mOy=20;}
+  } else {mOx=0;mOy=0;}
+  mApply();
+}
 
 function initMapDrag(){
   var vp=document.getElementById('mapViewport');
@@ -58,7 +77,7 @@ function R(x,y,w,h,fill,stroke,sw,rx){
   return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?4:rx)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(sw||1)+'"/>';
 }
 function T(x,y,txt,fill,fs,fw,ff,rot){
-  return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+fill+'" font-size="'+(fs||10)+'" font-family="'+(ff||'DM Sans')+'"'+(fw?' font-weight="'+fw+'"':'')+' pointer-events="none"'+(rot?' transform="rotate('+rot+','+x+','+y+')"':'')+'>'+txt+'</text>';
+  return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+fill+'" font-size="'+(fs||10)+'" font-family="'+(ff||'DM Sans')+'"'+(fw?' font-weight="'+fw+'"':'')+' pointer-events="none"'+(rot?' transform="rotate('+rot+')"':'')+'>'+txt+'</text>';
 }
 function Door(cx,y,size){
   var s=size||10;
