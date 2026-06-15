@@ -1,5 +1,5 @@
 // ============================================================
-// UNPERBA MAP ENGINE v6 — Layout FINAL sesuai denah asli
+// UNPERBA MAP ENGINE v6.1 — FIX: rotate() transform (4 numbers bug)
 // ============================================================
 var mScale=1,mOx=0,mOy=0,mDragging=false,mDragStart={x:0,y:0};
 function mApply(){document.getElementById('mapInner').style.transform='translate('+mOx+'px,'+mOy+'px) scale('+mScale+')';}
